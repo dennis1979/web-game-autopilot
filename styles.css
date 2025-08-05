@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: auto;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: clamp(1.5em, 4vw, 2.5em);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.controls {
+    margin-bottom: 15px;
+}
+
+.controls button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: clamp(8px, 2vw, 12px) clamp(16px, 4vw, 24px);
+    margin: 5px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: clamp(14px, 2.5vw, 16px);
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.controls button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.controls button:active {
+    transform: translateY(0);
+}
+
+.controls button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info {
+    margin-bottom: 20px;
+    color: #555;
+    font-size: clamp(12px, 2vw, 14px);
+}
+
+#status {
+    font-weight: bold;
+    color: #667eea;
+    margin-top: 5px;
+    font-size: clamp(12px, 2vw, 14px);
+}
+
+.game-container {
+    display: inline-block;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    max-width: 100%;
+    max-height: 70vh;
+}
+
+#maze-canvas {
+    display: block;
+    background: white;
+    max-width: 100%;
+    height: auto;
+}
+
+.success {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 手機版響應式設計 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 5px;
+    }
+    
+    .controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .controls button {
+        flex: 1;
+        min-width: 120px;
+        max-width: 200px;
+    }
+    
+    .game-container {
+        max-height: 60vh;
+    }
+    
+    h1 {
+        margin-bottom: 15px;
+    }
+    
+    .info {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .controls button {
+        min-width: 100px;
+        padding: 10px 16px;
+    }
+    
+    .game-container {
+        max-height: 50vh;
+    }
+}
